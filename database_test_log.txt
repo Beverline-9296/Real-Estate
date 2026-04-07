@@ -1,0 +1,5 @@
+PHP Version: 8.2.12
+PDO MySQL Extension: Loaded
+Attempting to connect to MySQL...
+Connected successfully to MySQL server
+Created or confirmed PROJECT database exists

@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --primary: 16, 185, 129;
+        --secondary: 59, 130, 246;
+        --accent: 139, 92, 246;
+        --easing: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+    }
+}
+
+@layer components {
+    .btn {
+        @apply px-6 py-3 rounded-lg font-medium transition-all duration-200;
+    }
+
+    .btn-primary {
+        @apply bg-emerald-500 hover:bg-emerald-600 text-white;
+    }
+
+    .btn-secondary {
+        @apply border border-emerald-500 text-emerald-500 hover:bg-emerald-500/10;
+    }
+
+    .input {
+        @apply bg-gray-700 border-gray-600 rounded-lg px-4 py-3 focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all duration-200;
+    }
+
+    .card {
+        @apply bg-gray-800 rounded-xl p-6 hover:scale-[1.02] transition-transform duration-200;
+    }
+
+    .nav-link {
+        @apply hover:text-emerald-400 transition-colors;
+    }
+
+    .gradient-text {
+        @apply bg-gradient-to-r from-emerald-400 to-blue-500 bg-clip-text text-transparent;
+    }
+}
+
+@layer utilities {
+    .animated-border {
+        @apply relative overflow-hidden;
+    }
+
+    .animated-border::before {
+        content: '';
+        @apply absolute inset-0 -m-[2px] bg-gradient-to-r from-emerald-400/40 via-blue-500/40 to-purple-500/40 animate-border-flow rounded-[inherit];
+    }
+
+    @keyframes border-flow {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    .float {
+        animation: float 6s var(--easing) infinite;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-20px); }
+    }
+
+    .fade-in {
+        @apply opacity-0 translate-y-5 transition-all duration-500;
+    }
+
+    .fade-in.active {
+        @apply opacity-100 translate-y-0;
+    }
+
+    .stagger-delay > *:nth-child(1) { transition-delay: 100ms; }
+    .stagger-delay > *:nth-child(2) { transition-delay: 200ms; }
+    .stagger-delay > *:nth-child(3) { transition-delay: 300ms; }
+    .stagger-delay > *:nth-child(4) { transition-delay: 400ms; }
+    .stagger-delay > *:nth-child(5) { transition-delay: 500ms; }
+}
