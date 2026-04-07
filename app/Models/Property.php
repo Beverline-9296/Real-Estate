@@ -79,7 +79,7 @@ class Property extends Model
 
     public function favoritedBy(): BelongsToMany
     {
-        return $this->belongsToMany(User::class, 'property_favorites')
+        return $this->belongsToMany(User::class, 'favorite_properties')
             ->withTimestamps();
     }
 
